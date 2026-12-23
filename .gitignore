@@ -1,0 +1,7 @@
+*.priv
+*.key
+.immuneos-core/
+run-out/
+__pycache__/
+*.pyc
+.DS_Store

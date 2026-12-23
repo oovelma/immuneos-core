@@ -1,6 +1,7 @@
 # ImmuneOS Solo Pro — v1 Scope (Locked 2026-12-23)
 
 Approved by operator. Drafted by Velma Team. Updated 2026-12-23 with crypto stance.
+Implementation skeleton now lives in the private repository `oovelma/immuneos-pro`.
 
 ## Free base remains (immuneos-core, Apache-2.0)
 - Single-device offline check-up CLI
@@ -11,13 +12,15 @@ Approved by operator. Drafted by Velma Team. Updated 2026-12-23 with crypto stan
 - Core fail-closed invariants
 - Zero network. No DNSSEC, no mDNS, no PKI, no experimental PQC dependencies.
 
-## Pro v1 (private track)
+## Pro v1 (private track — oovelma/immuneos-pro)
 Indicative band: ~£9–£15/mo or ~£90–£150/yr.
 
 1. Up to 5 devices via Signed Bundle Export/Import (local multi-device posture view, no cloud account).
 2. Envelope history and semantic diffs (local archive, chain verification, plain-English change summaries).
 3. Signed Audit Export Pack (tamper-evident bundle).
 4. Scheduled local check-ups (OS-native templates, still gated by ACCEPTANCE.txt).
+
+Skeleton modules (`pro/bundle.py`, `pro/diff.py`, `pro/audit.py`, scheduler templates) are present. Full integration with immuneos-core verify.py and production tests remain for the next iteration.
 
 ## Diff rules
 - Verify both envelopes first (fail closed).

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-23T11:45:00Z",
+  "package_version": "0.1.0",
+  "manifest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "acceptance_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "prev_envelope_sha256": null,
+  "verification_result": "pass",
+  "policy_envelope": {
+    "purpose": "local-checkup",
+    "valid_until": "2026-12-23T12:45:00Z",
+    "kill_conditions": ["mismatch", "expired"]
+  },
+  "hash_alg": "sha256",
+  "signatures": [
+    {
+      "alg": "ed25519",
+      "key_id": "device-local-001",
+      "sig": "placeholder-signature-for-v1-skeleton"
+    }
+  ]
+}

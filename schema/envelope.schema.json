@@ -21,7 +21,15 @@
     "log_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
     "prev_envelope_sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
     "verification_result": { "enum": ["pass", "fail", "not-run"] },
-    "policy_envelope": { "type": "object" },
+    "policy_envelope": {
+      "type": "object",
+      "required": ["purpose", "valid_until", "kill_conditions"],
+      "properties": {
+        "purpose": { "type": "string" },
+        "valid_until": { "type": "string", "format": "date-time" },
+        "kill_conditions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
     "hash_alg": { "const": "sha256" },
     "signatures": {
       "type": "array",
@@ -30,7 +38,7 @@
         "type": "object",
         "required": ["alg", "key_id", "sig"],
         "properties": {
-          "alg": { "const": "ed25519" },
+          "alg": { "enum": ["ed25519", "ecdsa-p256", "ml-dsa-65", "ml-dsa-87"] },
           "key_id": { "type": "string" },
           "sig": { "type": "string" }
         }

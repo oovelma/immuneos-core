@@ -1,6 +1,6 @@
 # ImmuneOS Solo Pro — v1 Scope (Locked 2026-12-23)
 
-Approved by operator. Drafted by Velma Team.
+Approved by operator. Drafted by Velma Team. Updated 2026-12-23 with crypto stance.
 
 ## Free base remains (immuneos-core, Apache-2.0)
 - Single-device offline check-up CLI
@@ -9,6 +9,7 @@ Approved by operator. Drafted by Velma Team.
 - Offline verifier
 - Current-run envelope viewer and plain log export
 - Core fail-closed invariants
+- Zero network. No DNSSEC, no mDNS, no PKI, no experimental PQC dependencies.
 
 ## Pro v1 (private track)
 Indicative band: ~£9–£15/mo or ~£90–£150/yr.
@@ -26,9 +27,15 @@ Indicative band: ~£9–£15/mo or ~£90–£150/yr.
 
 ## Sync model
 - Preferred: Signed Bundle Export/Import (USB, local share, user-chosen folder).
-- Later: on-demand local LAN pull from allow-listed keys.
+- Later (v1.1): on-demand local LAN pull from allow-listed keys.
 - Rejected for v1: hosted cloud relay.
 - Rules: human approval + key fingerprint pinning; read-only aggregation only; no remote commands, no policy push, no HGT.
+
+## Cryptographic stance (2026-12-23)
+- **Envelopes (free base + Pro v1):** SHA-256 + Ed25519. Schema already extensible (`signatures[]` with enum including future algs). KeySigner interface present for hardware later.
+- **Discovery:** Static allow-list + out-of-band public-key fingerprint / SPKI pinning only. mDNS (if ever added) is an untrusted IP hint only. No DNSSEC-signed mDNS.
+- **Transport (later LAN):** Ephemeral local mTLS with SPKI pinning of existing Ed25519 device keys. Inherit hybrid key exchange (e.g. X25519MLKEM768) from TLS 1.3 / OS stack. No private PKI for Solo Pro (up to 5 devices). Reserve offline private PKI for larger Team/Enterprise tiers.
+- **PQC:** Crypto-agility now. Observe hybrid ML-DSA; add as hybrid signature later once stable in mainstream libraries. Do not ship experimental PQC bindings in the free base.
 
 ## Still held back
 - Live multi-node NuN mesh coordination

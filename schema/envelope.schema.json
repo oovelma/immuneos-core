@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ImmuneOS Check-up Envelope v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "timestamp_utc",
+    "package_version",
+    "manifest_sha256",
+    "acceptance_sha256",
+    "log_sha256",
+    "verification_result",
+    "signatures"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "timestamp_utc": { "type": "string", "format": "date-time" },
+    "package_version": { "type": "string" },
+    "manifest_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "acceptance_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "log_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "prev_envelope_sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "verification_result": { "enum": ["pass", "fail", "not-run"] },
+    "policy_envelope": { "type": "object" },
+    "hash_alg": { "const": "sha256" },
+    "signatures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["alg", "key_id", "sig"],
+        "properties": {
+          "alg": { "const": "ed25519" },
+          "key_id": { "type": "string" },
+          "sig": { "type": "string" }
+        }
+      }
+    }
+  }
+}

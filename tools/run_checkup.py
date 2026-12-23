@@ -102,7 +102,7 @@ def main():
     # Immediate verification with mandatory file checks
     import subprocess
     result = subprocess.run(
-        [sys.executable, "tools/verify.py", str(env_path), str(pub_path),
+        [sys.executable, str(Path(__file__).resolve().parent / "verify.py"), str(env_path), str(pub_path),
          "--manifest", str(manifest), "--acceptance", str(acceptance), "--log", str(log_path)],
         capture_output=True, text=True
     )

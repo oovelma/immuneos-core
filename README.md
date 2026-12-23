@@ -15,8 +15,26 @@ A free, Apache-2.0, offline-first security check-up and verification tool for a 
 - **Reproducible, tamper-evident records:** Identical machine state produces the same verifiable local record, structured to support modern and post-quantum signing standards.
 - **Open to audit:** Licensed under Apache-2.0 so you, or anyone you trust, can inspect the exact code running on your machine.
 
+### Offline CLI Quick Start
+```bash
+pip install cryptography
+
+# Create your human approval gate
+echo "approved" > ACCEPTANCE.txt
+echo '{"version":"0.1.0"}' > manifest.json
+
+# Run a local check-up
+python3 tools/run_checkup.py
+
+# Verify an envelope offline
+python3 tools/verify.py run-out/envelope.json /path/to/public.key
+
+# Run basic tests
+python3 -m unittest discover tests
+```
+
 ### Need more than one device?
 `immuneos-core` is built for one local machine. Multi-device posture dashboards, historical envelope archives and diffs, signed audit export packs, and multi-node coordination are provided in the paid edition.
 
 ---
-*Quantitative test badges (e.g. zero outbound packets, 100% fail-closed on tamper) will be added once the local runner and offline test suite are wired and run.*
+*Quantitative test badges (e.g. zero outbound packets, 100% fail-closed on tamper) will be added once the local runner and offline test suite are fully exercised.*

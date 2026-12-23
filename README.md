@@ -1,2 +1,22 @@
-# immuneos-core
-AegisNet ImmuneOS single-device open base (Apache-2.0). Offline Check-up Status, local Verification Panel, current-run Envelope Viewer. Full safety invariants. Zero telemetry.
+# ImmuneOS Core (Single-Device Edition)
+
+A free, Apache-2.0, offline-first security check-up and verification tool for a single device.
+
+### What’s included
+- **Offline Check-up Status:** Run an on-demand security check-up on your machine and view a clear pass, warning, or fail summary alongside a plain local checklist of what to fix.
+- **Independent Verification Panel:** Checks package integrity and your local security baseline before anything runs. Any mismatch halts execution immediately with no partial changes.
+- **Current-Run Policy Envelope Viewer:** Read-only view of the exact scope, expiry, and stop conditions for your latest check-up. The interface cannot create or expand permissions.
+- **Local Log Export:** Copy your check-up log or download it as a plain text file that stays on your computer. Nothing is uploaded automatically.
+
+### Built-in security guarantees
+- **Zero outbound telemetry:** Works with the network disconnected. No cloud account, no tracking, and no background phone-home.
+- **Fail-closed integrity:** If a manifest, hash, or approval file is missing or altered, the check-up aborts cleanly rather than running compromised checks.
+- **Explicit human control:** No silent updates, no hidden background tweaks, and no system changes without your out-of-band approval file.
+- **Reproducible, tamper-evident records:** Identical machine state produces the same verifiable local record, structured to support modern and post-quantum signing standards.
+- **Open to audit:** Licensed under Apache-2.0 so you, or anyone you trust, can inspect the exact code running on your machine.
+
+### Need more than one device?
+`immuneos-core` is built for one local machine. Multi-device posture dashboards, historical envelope archives and diffs, signed audit export packs, and multi-node coordination are provided in the paid edition.
+
+---
+*Quantitative test badges (e.g. zero outbound packets, 100% fail-closed on tamper) will be added once the local runner and offline test suite are wired and run.*

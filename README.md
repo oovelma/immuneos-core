@@ -17,7 +17,7 @@ A free, Apache-2.0, offline-first security check-up and verification tool for a 
 
 ### Offline CLI Quick Start
 ```bash
-pip install cryptography
+pip install -r requirements.txt
 
 # Create your human approval gate
 echo "approved" > ACCEPTANCE.txt
@@ -30,8 +30,17 @@ python3 tools/run_checkup.py
 python3 tools/verify.py run-out/envelope.json /path/to/public.key
 
 # Run basic tests
-python3 -m unittest discover tests
+python3 -m unittest discover tests -v
 ```
+
+### Envelope schema
+Check-up records follow the JSON schema in `schema/envelope.schema.json`.
+- Canonical form (sorted keys) is used for signing.
+- SHA-256 digests bind the manifest, acceptance file, and log.
+- `signatures` array supports Ed25519 now and future post-quantum algorithms without format changes.
+- `prev_envelope_sha256` provides simple chain continuity on a single device.
+
+See `examples/sample-envelope.json` for a worked example.
 
 ### Need more than one device?
 `immuneos-core` is built for one local machine. Multi-device posture dashboards, historical envelope archives and diffs, signed audit export packs, and multi-node coordination are provided in the paid edition.

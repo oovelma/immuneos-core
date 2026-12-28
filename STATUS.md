@@ -17,3 +17,7 @@ This file maps public claims to the artefacts that support them. Run `python3 -m
 The check-up only checks the approval file and manifest format and records their hashes. It does not inspect the wider security of the device.
 
 Quantitative badges (e.g. “0 bytes sent”, “100% fail-closed”) remain unpublished until the full local suite has been exercised on a real host and CI is green.
+
+## Windows CI
+
+CI currently runs on `ubuntu-latest` only. A `windows-latest` CI job is intentionally not added yet. It should be added only after the operator has completed a passing Windows checklist, so that CI does not claim Windows coverage before it has been checked.

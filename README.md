@@ -15,7 +15,7 @@ UI panels (Check-up Status, Verification Panel, Envelope Viewer) are interface p
 - It is not a real-time antivirus.
 - It does not stop a local root attacker before a record is exported.
 - It does not provide multi-device coordination or mesh features (those are on the private roadmap).
-- The check-up does not keep a history. Each run creates a new, unchained envelope.
+- The check-up does not keep a history automatically. By default each run creates an unchained envelope. You can optionally link a run to a previous envelope that you saved yourself.
 
 ## Offline CLI Quick Start
 Use Linux or macOS with Python 3.10 or later. Key permission checks rely on POSIX file permissions.
@@ -54,6 +54,25 @@ python3 -m unittest discover -s tests -v
 Changing `HOME` affects the current shell. Close that shell or restore your original `HOME` afterwards. For normal use, run the same commands from your chosen working directory without changing `HOME`; keys are then stored in `~/.immuneos-core/keys/`.
 
 **Warning:** each check-up deletes the current directory's `run-out/` folder and recreates it. Copy anything you want to keep before running it again.
+
+## Linking two check-ups
+Run these commands in the same working directory as the quick start, with the same `HOME`. Save the first envelope outside `run-out/` before starting the second check-up.
+
+```bash
+# First check-up: no previous envelope
+python3 "$REPO/tools/run_checkup.py"
+cp run-out/envelope.json first-envelope.json
+
+# Second check-up: link to the saved first envelope
+python3 "$REPO/tools/run_checkup.py" --previous first-envelope.json
+
+# Verify the second envelope and its link to the first
+python3 "$REPO/tools/verify.py" run-out/envelope.json "$HOME/.immuneos-core/keys/device-local.pub" \
+  --previous first-envelope.json \
+  --manifest manifest.json --acceptance ACCEPTANCE.txt --log run-out/checkup.log
+```
+
+Without `--previous`, the check-up writes `"prev_envelope_sha256": null`. With it, the new signed envelope contains the SHA-256 of the previous envelope's canonical JSON, including its signatures. The check-up fails and clears `run-out/` if the previous file is missing, unreadable, malformed, or fails signature verification. If you point directly to a previous envelope inside `run-out/`, the command refuses to run and leaves that folder unchanged, so you can copy the file elsewhere.
 
 ## Verifier command
 ```text

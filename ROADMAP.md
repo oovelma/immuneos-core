@@ -12,7 +12,7 @@
 - Tighter UI integration with the existing customer-interface panels
 - Optional hardware-backed key support (PKCS#11 / TPM) via the KeySigner interface
 - Expanded local posture checks
-- Optional local history linking successive check-up envelopes
+- Automatic local history for successive check-up envelopes (manual linking with `--previous` is available now)
 
 ## Private / A-RA-V gated track
 - Multi-device posture and historical envelope archives (Solo Pro v1: Signed Bundle Export/Import, up to 5 devices)

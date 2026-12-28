@@ -8,7 +8,7 @@ Implementation skeleton now lives in the private repository `oovelma/immuneos-pr
 - Human approval gate (ACCEPTANCE.txt)
 - Signed canonical JSON envelopes (SHA-256 + Ed25519)
 - Offline verifier
-- Current-run envelope viewer and plain log export
+- Current-run status JSON and plain log file (graphical viewer is a preview)
 - Core fail-closed invariants
 - Zero network. No DNSSEC, no mDNS, no PKI, no experimental PQC dependencies.
 

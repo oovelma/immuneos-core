@@ -3,9 +3,9 @@
 A free, open-source security check-up for one machine.
 
 ## What it is
-ImmuneOS Core is a small offline tool that runs on your own computer, checks a few important things, and gives you a clear pass, warning, or fail result. It also creates a signed digital receipt so you (or anyone you trust) can later prove the result has not been changed.
+ImmuneOS Core is a small offline command-line tool that runs on your own computer. It checks for your approval file and a valid manifest, then creates a signed digital receipt containing their hashes and the hash of a local log. Anyone with your trusted public key can check whether that receipt has changed.
 
-It is not an antivirus. It is not a cloud security product. It does not watch your machine in the background. You run it when you want to.
+It is not an antivirus. It is not a cloud security product. It does not watch your machine in the background. It does not scan your device for security problems. You run it when you want to.
 
 ## Available now
 - Offline single-device check-up you can run from the command line

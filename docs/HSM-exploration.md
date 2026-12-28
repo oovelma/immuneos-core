@@ -10,7 +10,7 @@
 - PKCS#11 tokens (YubiKey, Nitrokey, tpm2-pkcs11): standard interface, non-exportable key, optional touch-to-sign as hardware human gate.
 
 ## Recommended path
-- **v1 (now):** Local Ed25519 keyfile at 0o600 in `~/.immuneos-core/keys/` remains the zero-dependency default.
+- **v1 (now):** Local Ed25519 keyfile at 0o600 in `~/.immuneos-core/keys/` is the default; Ed25519 signing requires the `cryptography` package.
 - **Interface:** Introduce a small `KeySigner` abstraction so signing is decoupled from storage.
 - **v1.1 (optional):** Add optional `Pkcs11Signer`. Fail-closed if the user requests PKCS#11 and the token is absent — never silent fallback to a file key.
 

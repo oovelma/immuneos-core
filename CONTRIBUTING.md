@@ -15,7 +15,7 @@ Thank you for your interest.
 4. Run the local tests:
    ```bash
    pip install -r requirements.txt
-   python -m unittest discover tests -v
+   python3 -m unittest discover -s tests -v
    ```
 5. Open a pull request with a clear description.
 

@@ -15,7 +15,7 @@
   "properties": {
     "schema_version": { "const": "1.0" },
     "timestamp_utc": { "type": "string", "format": "date-time" },
-    "package_version": { "type": "string" },
+    "package_version": { "type": "string", "minLength": 1 },
     "manifest_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
     "acceptance_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
     "log_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
@@ -24,8 +24,9 @@
     "policy_envelope": {
       "type": "object",
       "required": ["purpose", "valid_until", "kill_conditions"],
+      "additionalProperties": false,
       "properties": {
-        "purpose": { "type": "string" },
+        "purpose": { "type": "string", "minLength": 1 },
         "valid_until": { "type": "string", "format": "date-time" },
         "kill_conditions": { "type": "array", "items": { "type": "string" } }
       }
@@ -37,12 +38,14 @@
       "items": {
         "type": "object",
         "required": ["alg", "key_id", "sig"],
+        "additionalProperties": false,
         "properties": {
           "alg": { "enum": ["ed25519", "ecdsa-p256", "ml-dsa-65", "ml-dsa-87"] },
-          "key_id": { "type": "string" },
-          "sig": { "type": "string" }
+          "key_id": { "type": "string", "minLength": 1 },
+          "sig": { "type": "string", "pattern": "^[0-9a-fA-F]{128}$" }
         }
       }
     }
-  }
+  },
+  "additionalProperties": false
 }

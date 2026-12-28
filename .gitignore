@@ -5,3 +5,8 @@ run-out/
 __pycache__/
 *.pyc
 .DS_Store
+ACCEPTANCE.txt
+/manifest.json
+/device-local.pub
+examples/generated-envelope.json
+.venv/
